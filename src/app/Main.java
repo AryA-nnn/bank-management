@@ -35,6 +35,12 @@ public class Main {
         bank.printAll();
         bank.monthEndAll();
         bank.printAll();
+        bank.transfer("Tam", "Ram", 500);
+        bank.transfer("Ram", "Dam", 5000);
+        bank.transfer("Dam", "Ram", 3020);
+        bank.transfer("Dam", "Tam", 40);
+        bank.transfer("Ram", "Nobody", 100);
+        bank.printAll();
         
     }
 }

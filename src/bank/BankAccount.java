@@ -27,7 +27,7 @@ public abstract class BankAccount implements Summarizable {
         if (amount <= 0) {
             System.out.println("Cannot deposit " + amount + ": the amount must be positive.");
         } else {
-            System.out.println("Amount " + amount + " deposited successfully!");
+            System.out.println("Amount " + amount + " deposited successfully to "+ getHolderName());
             balance += amount;
         }
     }
@@ -36,14 +36,17 @@ public abstract class BankAccount implements Summarizable {
         balance += amount;
     }
 
-    public void withdraw(double amount) {
+    public boolean withdraw(double amount) {
         if (amount <= 0) {
             System.out.println("Cannot withdraw " + amount + ": the amount should be positive.");
+            return false;
         } else if (amount > balance) {
             System.out.println("Insufficient Balance you have " + balance + " but tried to withdraw " + amount);
+            return false;
         } else {
-            System.out.println("Amount " + amount + " withdrawn successfully!");
+            System.out.println("Amount " + amount + " withdrawn successfully from " + getHolderName());
             balance -= amount;
+            return true;
         }
     }
 }

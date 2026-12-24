@@ -29,4 +29,29 @@ public class Bank {
             a.monthEnd();
         }
     }
+
+    public boolean transfer(String fromName, String toName, double amount){
+        BankAccount from = findByName(fromName);
+        BankAccount to = findByName(toName);
+
+        if( from == null){
+            System.out.println( fromName + " Not found in the records");
+            return false;
+        } else if (to == null) {
+            System.out.println( toName + " Not found in the records");
+            return false;
+        } else if ( from == to){
+            System.out.println("Both the accounts are the same");
+            return false;
+        } else {
+            if ( from.withdraw(amount)){
+                System.out.println("Amount " + amount +" deposited successfully to "+ toName + "'s account from " + fromName);
+                to.deposit(amount);
+            } else{
+                System.out.println("The transfer was cancelled");
+                return false;
+            } 
+
+        } return true;
+    }
 }

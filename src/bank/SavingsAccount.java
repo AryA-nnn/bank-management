@@ -20,11 +20,12 @@ public class SavingsAccount extends BankAccount{
     }
 
     @Override
-    public void withdraw(double amount){
+    public boolean withdraw(double amount){
         if ( (getBalance() - amount) < MIN_BALANCE && amount <= getBalance()) {
             System.out.println("Cannot withdraw " + amount + " because your balance is " + getBalance() + " and you have to keep a minimum balance of " + MIN_BALANCE);
+            return false;
         } else {
-            super.withdraw(amount);
+            return super.withdraw(amount);
         }
     }
 }
