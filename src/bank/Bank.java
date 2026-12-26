@@ -30,6 +30,42 @@ public class Bank {
         }
     }
 
+    public void deposit(String name, double amount){
+        BankAccount inputName = findByName(name);
+        if ( inputName == null){
+            System.out.println("Account named "+ name + " could not be found");
+        } else {
+            inputName.deposit(amount);
+        }
+    }
+
+    public void withdraw(String name, double amount){
+        BankAccount inputName = findByName(name);
+        if ( inputName == null){
+            System.out.println("Account named "+ name + " could not be found");
+        } else {
+            inputName.withdraw(amount);
+        }
+    }
+
+    public void openSavings(String name){
+        if (findByName(name) != null){
+            System.out.println("Account name "+name+" already exists");
+        } else {
+            addAccount(new SavingsAccount(name));
+            System.out.println("Savings account "+name+" created successfully!");
+        }
+    }
+
+    public void openCurrents(String name){
+        if (findByName(name) != null){
+            System.out.println("Account name "+name+" already exists");
+        } else {
+            addAccount(new CurrentAccount(name));
+             System.out.println("Currents account "+name+" created successfully!");
+        }
+    }
+
     public boolean transfer(String fromName, String toName, double amount){
         BankAccount from = findByName(fromName);
         BankAccount to = findByName(toName);
