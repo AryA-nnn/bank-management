@@ -57,7 +57,7 @@ public class Bank {
         }
     }
 
-    public void openCurrents(String name){
+    public void openCurrent(String name){
         if (findByName(name) != null){
             System.out.println("Account name "+name+" already exists");
         } else {
