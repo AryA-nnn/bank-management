@@ -1,5 +1,6 @@
 package app;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 import bank.BankAccount;
 import bank.SavingsAccount;
@@ -7,6 +8,29 @@ import bank.CurrentAccount;
 import bank.Bank;
 
 public class Main {
+    public static int readInt(Scanner sc, String prompt){
+        try {
+            System.out.print(prompt);
+            int num = sc.nextInt();
+            return num;
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter a whole number.");
+            sc.next();
+            return readInt(sc, prompt);
+        }
+    }
+
+        public static double readDouble(Scanner sc, String prompt){
+        try {
+            System.out.print(prompt);
+            double num = sc.nextDouble();
+            return num;
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter a valid number.");
+            sc.next();
+            return readDouble(sc, prompt);
+        }
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Bank bank = new Bank();
@@ -24,8 +48,8 @@ public class Main {
             System.out.println("******6.Transfer*******");
             System.out.println("******7.Month End*******");
             System.out.println("******8.Exit*******");
-            System.out.println("Enter Your Choice: ");
-            choice = sc.nextInt();
+            // System.out.println("Enter Your Choice: ");
+            choice = readInt(sc,"Enter Your Choice: ");
             switch (choice) {
                 case 1:
                     bank.printAll();
@@ -43,15 +67,15 @@ public class Main {
                 case 4:
                     System.out.println("Enter the name of the account you want to deposit:");
                     String dname = sc.next();
-                    System.out.println("Enter the amount you want to deposit: ");
-                    double damount = sc.nextDouble();
+                    // System.out.println("Enter the amount you want to deposit: ");
+                    double damount = readDouble(sc, "Enter the amount you want to deposit: " );
                     bank.deposit(dname, damount);
                     break;
                 case 5:
                     System.out.println("Enter the name of the account you want to withdraw from:");
                     String wname = sc.next();
-                    System.out.println("Enter the amount you want to withdraw:");
-                    double wamount = sc.nextDouble();
+                    // System.out.println("Enter the amount you want to withdraw:");
+                    double wamount = readDouble(sc, "Enter the amount you want to withdraw: ");
                     bank.withdraw(wname, wamount);
                     break;
                 case 6:
@@ -59,8 +83,8 @@ public class Main {
                     String tfname = sc.next();
                     System.out.println("Enter the name of the account you want to transfer to: ");
                     String ttname = sc.next();
-                    System.out.println("Enter the amount you want to tranfer: ");
-                    double tamount = sc.nextDouble();
+                    // System.out.println("Enter the amount you want to tranfer: ");
+                    double tamount =readDouble(sc, "Enter the amount you want to tranfer: ");
                     bank.transfer(tfname, ttname, tamount);
                     break;
                 case 7:
