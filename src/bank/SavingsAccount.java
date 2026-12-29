@@ -11,7 +11,7 @@ public class SavingsAccount extends BankAccount{
     public void addInterest() {
         double interest = getBalance() * interestRate;
         credit(interest);
-        System.out.println("Amount successfully added with interest your balance : " + getBalance()); 
+        System.out.println("Amount successfully added with interest your balance : " + String.format("%.2f",getBalance())); 
     }
 
      @Override

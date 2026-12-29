@@ -1,31 +1,32 @@
 package bank;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Bank {
-    private ArrayList<BankAccount> accounts = new ArrayList<>();
+    private HashMap<String, BankAccount> accounts = new HashMap<>();
 
-    public void addAccount(BankAccount acc) {
-        accounts.add(acc);
+    public boolean addAccount(BankAccount acc) {
+        String key = acc.getHolderName().toLowerCase();
+        if(accounts.containsKey(key)){
+            System.out.println(key + "already exists");
+            return false;
+        }
+        accounts.put(key , acc);
+        return true;
     }
 
     public BankAccount findByName(String name) {
-        for (BankAccount a : accounts) {
-            if (a.getHolderName().equalsIgnoreCase(name)) {
-                return a;
-            } 
-        }
-        return null;
+        return accounts.get(name.toLowerCase());
     }
 
     public void printAll() {
-        for (BankAccount a : accounts) {
+        for (BankAccount a : accounts.values()) {
             System.out.println(a.summary());
         }
     }
 
     public void monthEndAll() {
-        for (BankAccount a : accounts) {
+        for (BankAccount a : accounts.values()) {
             a.monthEnd();
         }
     }
@@ -62,7 +63,7 @@ public class Bank {
             System.out.println("Account name "+name+" already exists");
         } else {
             addAccount(new CurrentAccount(name));
-             System.out.println("Currents account "+name+" created successfully!");
+             System.out.println("Current account "+name+" created successfully!");
         }
     }
 
@@ -81,8 +82,8 @@ public class Bank {
             return false;
         } else {
             if ( from.withdraw(amount)){
-                System.out.println("Amount " + amount +" deposited successfully to "+ toName + "'s account from " + fromName);
                 to.deposit(amount);
+                System.out.println("Amount " + String.format("%.2f",amount) +" deposited successfully to "+ toName + "'s account from " + fromName);
             } else{
                 System.out.println("The transfer was cancelled");
                 return false;

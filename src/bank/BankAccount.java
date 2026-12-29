@@ -20,14 +20,14 @@ public abstract class BankAccount implements Summarizable {
 
     @Override
     public String summary() {
-        return "Account Holder: " + name + " Balance: " + getBalance();
+        return "Account Holder: " + name + " Balance: " + String.format("%.2f", getBalance());
     }
 
     public void deposit(double amount) {
         if (amount <= 0) {
             System.out.println("Cannot deposit " + amount + ": the amount must be positive.");
         } else {
-            System.out.println("Amount " + amount + " deposited successfully to "+ getHolderName());
+            System.out.println("Amount " + String.format("%.2f",amount) + " deposited successfully to "+ getHolderName());
             balance += amount;
         }
     }
@@ -44,7 +44,7 @@ public abstract class BankAccount implements Summarizable {
             System.out.println("Insufficient Balance you have " + balance + " but tried to withdraw " + amount);
             return false;
         } else {
-            System.out.println("Amount " + amount + " withdrawn successfully from " + getHolderName());
+            System.out.println("Amount " + String.format("%.2f", amount) + " withdrawn successfully from " + getHolderName());
             balance -= amount;
             return true;
         }

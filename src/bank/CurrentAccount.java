@@ -10,7 +10,10 @@ public class CurrentAccount extends BankAccount{
 
     @Override
     public void monthEnd(){
-        System.out.println("Applied fees: "+ FEE);
-        withdraw(FEE);
+        if(withdraw(FEE)){
+            System.out.println("Applied fees: "+ FEE);
+        
+        }
     }
+    
 }
