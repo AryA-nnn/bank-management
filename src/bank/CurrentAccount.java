@@ -10,9 +10,11 @@ public class CurrentAccount extends BankAccount{
 
     @Override
     public void monthEnd(){
-        if(withdraw(FEE)){
+        try {
+            withdraw(FEE);
             System.out.println("Applied fees: "+ FEE);
-        
+        }catch (InvalidAmountException | InsufficientFundsException e) {
+            System.out.println("The fee couldn't be charged: "+e.getMessage());
         }
     }
     

@@ -6,6 +6,8 @@ import bank.BankAccount;
 import bank.SavingsAccount;
 import bank.CurrentAccount;
 import bank.Bank;
+import bank.InsufficientFundsException;
+import bank.InvalidAmountException;
 
 public class Main {
     public static int readInt(Scanner sc, String prompt){
@@ -76,8 +78,11 @@ public class Main {
                     String wname = sc.next();
                     // System.out.println("Enter the amount you want to withdraw:");
                     double wamount = readDouble(sc, "Enter the amount you want to withdraw: ");
+                    try {
                     bank.withdraw(wname, wamount);
-                    break;
+                    } catch (InvalidAmountException|InsufficientFundsException e){
+                        System.out.println("Could not withdraw: "+e.getMessage());                
+                    }break;
                 case 6:
                     System.out.println("Enter the name of the account you want to withdraw from: ");
                     String tfname = sc.next();

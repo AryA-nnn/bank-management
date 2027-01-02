@@ -36,17 +36,14 @@ public abstract class BankAccount implements Summarizable {
         balance += amount;
     }
 
-    public boolean withdraw(double amount) {
+    public void withdraw(double amount) throws InvalidAmountException, InsufficientFundsException {
         if (amount <= 0) {
-            System.out.println("Cannot withdraw " + amount + ": the amount should be positive.");
-            return false;
+            throw new InvalidAmountException("The amount "+amount+" should be positive and non zero");
         } else if (amount > balance) {
-            System.out.println("Insufficient Balance you have " + balance + " but tried to withdraw " + amount);
-            return false;
+            throw new InsufficientFundsException("The amount "+amount+" cannot exceed the balance");
         } else {
             System.out.println("Amount " + String.format("%.2f", amount) + " withdrawn successfully from " + getHolderName());
             balance -= amount;
-            return true;
         }
     }
 }
