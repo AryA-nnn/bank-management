@@ -48,6 +48,29 @@ bank-management/
 - **Safe transfers:** `withdraw` returns `true` or `false`, so a transfer only deposits
   into the second account if the withdrawal succeeded. The total amount of money never changes.
 
+  - **Custom exceptions:** failed operations are reported with exceptions that carry their
+  own message, instead of `true`/`false` results or messages printed deep inside the classes.
+  `Bank` and the accounts throw; `Main` catches and talks to the user.
+- **Accounts in a `HashMap`:** accounts are stored by holder name in lowercase, so lookups
+  are direct and ignore capital letters. A second account with the same name is refused.
+- **Input validation:** the menu reads numbers through helper methods that keep asking
+  until the user enters a valid number, so typing letters never crashes the program.
+
+## Error handling
+
+| Exception | Thrown when |
+|-----------|-------------|
+| `InvalidAmountException` | a withdrawal amount is zero or negative |
+| `InsufficientFundsException` | a withdrawal is larger than the balance, or would take a savings account below its minimum balance |
+
+- `BankAccount.withdraw` and `SavingsAccount.withdraw` declare `throws` for both exceptions.
+- `Bank.transfer` catches them: if the withdrawal fails, the deposit never happens, so no
+  money is created or lost.
+- `CurrentAccount.monthEnd` catches them, so one account that cannot pay its fee does not
+  stop month end for the other accounts.
+- `Main` catches them when the user withdraws from the menu and shows the message.
+- Non-numeric input is handled separately, by the input helpers in `Main`.
+
 ## How to run
 
 Requires JDK 25 (or any recent JDK). From the project root:
@@ -223,16 +246,17 @@ Invalid option, please choose from the options provided
 
 ## Known limitations
 
-- Typing something that isn't a number where a number is expected crashes the program
-  (`InputMismatchException`). Planned fix: input validation with `try/catch`.
 - Money is stored as `double`, which is fine for learning but not for real banking
   (`BigDecimal` or whole cents would be used instead).
+- Amounts with more than two decimal places are accepted and only rounded for display.
 - Accounts are held in memory only, so they are lost when the program exits.
-- Holder names must be a single word.
+- Holder names must be a single word, and two people cannot share a name
+  (a real bank would use account numbers).
+- `deposit` and "account not found" still print their own messages instead of throwing exceptions.
 
 ## Possible improvements
 
-- Handle invalid input gracefully with exceptions
-- Use a `HashMap` for account lookup instead of a loop
+- An `AccountNotFoundException` and an exception-based `deposit`, for consistency
+- Account numbers as the key instead of names
 - Save and load accounts from a file
-- Add transaction history
+- Transaction history
